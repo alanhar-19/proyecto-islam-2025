@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qāfilat Nūr al-Islām · قافلة نور الإسلام</title>
+    <meta name="description" content="Plataforma islámica de da'wah en español. Presentamos el verdadero rostro del Islam con recursos PDF, videos con historias de conversos, transmisión en vivo de las sagradas mezquitas y respuestas claras a tus preguntas.">
+    <!-- الخطوط والأيقونات -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --verde-profundo: #1E5631;
+            --verde-claro: #4C9A2A;
+            --dorado: #D4AF37;
+            --blanco-hueso: #FEFAE0;
+            --crema: #FAF3E0;
+            --gris-oscuro: #2C3E50;
+            --sombra-suave: 0 10px 30px rgba(0,0,0,0.1);
+            --borde-radio: 16px;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--crema) 0%, #f0f7e8 100%);
+            color: var(--gris-oscuro);
+            line-height: 1.7;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/arabesque.png');
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ========== قائمة الهامبرغر العلوية ========== */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+        }
+        .hamburger {
+            width: 50px;
+            height: 50px;
+            background: var(--verde-profundo);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--sombra-suave);
+            transition: all 0.3s ease;
+            border: 2px solid var(--dorado);
+        }
+        .hamburger:hover { transform: scale(1.1); background: var(--verde-claro); }
+        .hamburger i { color: white; font-size: 1.8rem; }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            box-shadow: 5px 0 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: left 0.4s ease;
+            padding: 80px 20px 30px;
+            border-radius: 0 20px 20px 0;
+        }
+        .sidebar.active { left: 0; }
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            color: var(--gris-oscuro);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        .sidebar a i { width: 25px; color: var(--verde-profundo); font-size: 1.3rem; }
+        .sidebar a:hover {
+            background: #f0f7e8;
+            border-left-color: var(--dorado);
+        }
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+        .overlay.active { display: block; }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--verde-profundo), var(--verde-claro));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 40px;
+            box-shadow: var(--sombra-suave);
+            position: relative;
+            overflow: hidden;
+        }
+        header::after {
+            content: "﷽";
+            font-family: 'Amiri', serif;
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+            color: var(--dorado);
+        }
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        h1 span { color: var(--dorado); }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* قسم من نحن */
+        .about-section {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            border-radius: var(--borde-radio);
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--sombra-suave);
+            border: 1px solid rgba(212,175,55,0.2);
+        }
+        .about-section h2 {
+            color: var(--verde-profundo);
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        .about-section h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--dorado);
+            border-radius: 2px;
+        }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .about-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--borde-radio);
+            box-shadow: var(--sombra-suave);
+            border-bottom: 4px solid var(--dorado);
+        }
+        .about-card i { font-size: 2.5rem; color: var(--verde-profundo); margin-bottom: 15px; }
+
+        /* الأسئلة الشائعة */
+        .faq-section { margin-bottom: 40px; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 {
+            color: var(--verde-profundo);
+            font-size: 2.5rem;
+            display: inline-block;
+            position: relative;
+            font-family: 'Amiri', serif;
+        }
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--dorado);
+            border-radius: 2px;
+        }
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .faq-item {
+            background: white;
+            border-radius: var(--borde-radio);
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            transition: all 0.3s ease;
+            border-right: 5px solid transparent;
+        }
+        .faq-item:hover { transform: translateY(-5px); border-right-color: var(--dorado); }
+        .faq-question {
+            padding: 20px;
+            font-weight: 600;
+            color: var(--verde-profundo);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to right, #f9f9f9, white);
+            cursor: pointer;
+        }
+        .faq-question i { transition: transform 0.3s ease; color: var(--dorado); }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0;
+            padding: 0 20px;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: white;
+            color: var(--gris-oscuro);
+            line-height: 1.8;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 2000px;
+            padding: 20px;
+        }
+        .faq-answer a {
+            color: var(--verde-claro);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px dashed var(--dorado);
+        }
+        .faq-answer a:hover { color: var(--verde-profundo); }
+
+        /* الوسائط */
+        .media-section { margin-bottom: 40px; }
+        .section-title.media-title h2 {
+            font-size: 2.5rem;
+        }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .media-card {
+            background: white;
+            border-radius: var(--borde-radio);
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            transition: all 0.4s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        .media-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--dorado);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        .media-icon {
+            height: 170px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4.5rem;
+            transition: all 0.4s;
+        }
+        .media-card:hover .media-icon { transform: scale(1.1); }
+        .media-icon.facebook { background: linear-gradient(145deg, #1877F2, #0d5ab9); color: white; }
+        .media-icon.youtube { background: linear-gradient(145deg, #FF0000, #b30000); color: white; }
+        .media-icon.mosque { background: linear-gradient(145deg, var(--verde-profundo), #0f3a1f); color: var(--dorado); }
+        .media-info {
+            padding: 20px;
+            background: white;
+            position: relative;
+        }
+        .media-info h3 { color: var(--verde-profundo); margin-bottom: 10px; font-size: 1.2rem; }
+
+        /* الكتب */
+        .books-section { margin-bottom: 40px; }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .book-card {
+            background: white;
+            border-radius: var(--borde-radio);
+            padding: 25px;
+            box-shadow: var(--sombra-suave);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--dorado);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .book-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .book-card i { font-size: 2.5rem; color: var(--verde-profundo); margin-bottom: 10px; }
+        .download-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--verde-claro);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        .download-btn:hover { background: var(--verde-profundo); }
+
+        /* الاتصال */
+        .contact-section { margin-bottom: 40px; }
+        .contact-info-card {
+            background: linear-gradient(135deg, var(--verde-profundo), var(--verde-claro));
+            color: white;
+            padding: 40px;
+            border-radius: var(--borde-radio);
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+        }
+        .contact-info-card h3 { color: var(--dorado); margin-bottom: 25px; font-size: 1.8rem; }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        .contact-item i {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dorado);
+        }
+        .social-links {
+            display: flex; gap: 15px; margin-top: 30px; justify-content: center;
+        }
+        .social-links a {
+            width: 50px; height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; text-decoration: none;
+            transition: all 0.3s ease; font-size: 1.3rem;
+        }
+        .social-links a:hover { background: var(--dorado); transform: translateY(-3px); }
+
+        /* الفوتر */
+        footer {
+            background: var(--gris-oscuro);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+            border-radius: 50px 50px 0 0;
+        }
+        .footer-content { text-align: center; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .about-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- قائمة الهامبرغر العلوية -->
+    <div class="navbar">
+        <div class="hamburger" id="hamburgerBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+    <div class="sidebar" id="sidebar">
+        <a href="#inicio"><i class="fas fa-home"></i> Inicio</a>
+        <a href="#faq"><i class="fas fa-question-circle"></i> Preguntas</a>
+        <a href="#recursos"><i class="fas fa-video"></i> Recursos</a>
+        <a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <header id="inicio">
+        <div class="container">
+            <h1>قافلة <span>نور الإسلام</span></h1>
+            <p class="subtitle">Qāfilat Nūr al-Islām · Grupo de da'wah para presentar la belleza del Islam</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- قسم من نحن -->
+        <section class="about-section">
+            <h2>¿Quiénes somos?</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Nuestro grupo</h3>
+                    <p>Somos un grupo de musulmanes dedicados a la llamada al Islam (da'wah) en las redes sociales. Nuestro objetivo es presentar el verdadero rostro del Islam, su belleza y misericordia.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Nuestro objetivo</h3>
+                    <p>Difundir el mensaje del Islam en español, ayudar a los musulmanes a mejorar su práctica y responder preguntas sobre nuestra hermosa religión.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- الأسئلة الشائعة -->
+        <section id="faq" class="faq-section">
+            <div class="section-title">
+                <h2>Preguntas frecuentes sobre el Islam</h2>
+            </div>
+            <div class="faq-grid" id="faqGrid"></div>
+        </section>
+
+        <!-- الوسائط -->
+        <section id="recursos" class="media-section">
+            <div class="section-title media-title">
+                <h2>Multimedia</h2>
+                <p>Nuestros enlaces en Facebook, YouTube y más</p>
+            </div>
+            <h3 style="color: var(--verde-profundo); margin: 20px 0;"><i class="fab fa-facebook"></i> Facebook</h3>
+            <div class="media-grid" id="facebook-links"></div>
+            <h3 style="color: var(--verde-profundo); margin: 30px 0 20px;"><i class="fab fa-youtube"></i> YouTube - Historias y Canales</h3>
+            <div class="media-grid" id="youtube-links"></div>
+            <h3 style="color: var(--verde-profundo); margin: 30px 0 20px;"><i class="fas fa-mosque"></i> Mezquitas en vivo 24/7</h3>
+            <div class="media-grid" id="mosque-links"></div>
+        </section>
+
+        <!-- الكتب -->
+        <section class="books-section">
+            <div class="section-title">
+                <h2>Libros PDF</h2>
+                <p>Enlaces de Google Drive</p>
+            </div>
+            <div class="books-grid" id="booksGrid"></div>
+        </section>
+
+        <!-- الاتصال -->
+        <section id="contacto" class="contact-section">
+            <div class="section-title">
+                <h2>Contacto</h2>
+                <p>Estamos aquí para responder tus preguntas</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <h3>Información de contacto</h3>
+                    <div class="contact-item">
+                        <i class="fab fa-facebook"></i>
+                        <div><h4>Facebook</h4><p>Nuestra página oficial</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div><h4>WhatsApp</h4><p>Contacto directo</p></div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" target="_blank" id="fb-contact-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank" id="wa-contact-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Qāfilat Nūr al-Islām · قافلة نور الإسلام</p>
+                <p>© 2025 Todos los derechos reservados</p>
+                <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.6;">"Invita al camino de tu Señor con sabiduría y buena palabra" (16:125)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== قائمة الهامبرغر ==========
+        const hamburger = document.getElementById('hamburgerBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        function closeSidebar() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+
+        overlay.addEventListener('click', closeSidebar);
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', closeSidebar);
+        });
+
+        // ========== الأسئلة الشائعة مع الآيات والأحاديث المترجمة ==========
+        const preguntasFrecuentes = [
+            {
+                pregunta: "1️⃣ ¿Qué es el Islam?",
+                respuesta: "El Islam es la sumisión solo a Allah mediante el monoteísmo, la obediencia a Él y el rechazo de la asociación de divinidades (Shirk). Es la religión que Allah ha escogido para toda la humanidad, y con la que envió a todos los profetas y mensajeros, siendo el último de ellos el profeta Muhammad ﷺ."
+            },
+            {
+                pregunta: "2️⃣ ¿Qué significa la palabra 'Islam'?",
+                respuesta: "La palabra 'Islam' en lengua árabe indica paz, sumisión y entrega. El musulmán es quien se somete solo a Allah y obedece Sus mandatos, y de quien la gente está a salvo de su mal y daño. El Islam es la religión de la paz con Allah, con uno mismo y con las personas."
+            },
+            {
+                pregunta: "3️⃣ ¿Quién es el musulmán?",
+                respuesta: "El musulmán es todo aquel que atestigua que no hay más dios que Allah y que Muhammad es el Mensajero de Allah. Es quien se somete a Allah en su corazón, palabras y acciones, cree en todos los mensajeros y libros, y se compromete con las enseñanzas del Islam."
+            },
+            {
+                pregunta: "4️⃣ ¿Cuál es el propósito de la existencia del ser humano en el Islam?",
+                respuesta: "El propósito supremo de la creación del ser humano es adorar solo a Allah y conocerLe. Dice Allah, el Altísimo: \"No he creado a los yinn y a los seres humanos sino para que Me adoren\" [Corán 51:56]. La adoración en el Islam incluye toda acción buena con la que se busca el rostro de Allah."
+            },
+            {
+                pregunta: "5️⃣ ¿Quién es Allah en el Islam?",
+                respuesta: "Allah es el Creador, el Propietario, el Administrador de este universo; la única divinidad, el Único, el Absoluto, el Autosuficiente. No hay más dios que Él. Posee los nombres más bellos y los atributos más sublimes."
+            },
+            {
+                pregunta: "6️⃣ ¿Cómo define el Islam al Creador?",
+                respuesta: "El Islam define al Creador como Único, Uno. No ha engendrado, ni ha sido engendrado, y no hay nadie que sea comparable a Él. Él es el Primero, no hay nada antes de Él; el Último, no hay nada después de Él."
+            },
+            {
+                pregunta: "7️⃣ ¿Por qué los musulmanes creen en un solo Dios?",
+                respuesta: "Los musulmanes creen en un solo Dios porque la razón sana acepta la existencia de un Creador único para este universo. Si hubiera múltiples divinidades, el universo se corrompería."
+            },
+            {
+                pregunta: "8️⃣ ¿Es el Islam una religión de monoteísmo? ¿Cuáles son sus características?",
+                respuesta: "Sí, el Islam es la religión del monoteísmo puro (Tawhid). Sus características: • Unificar a Allah en Su divinidad, señorío, nombres y atributos. • Liberar las mentes de la adoración a seres humanos. • Hacer que el objetivo sea uno solo: la complacencia de Allah."
+            },
+            {
+                pregunta: "9️⃣ ¿Está dirigido el Islam solo a los árabes?",
+                respuesta: "No, el Islam es un mensaje universal para toda la humanidad. Allah dice: \"No te he enviado [¡Oh, Mujámmad!] sino como misericordia para todos los seres\" [Corán 21:107]. Más del 80% de los musulmanes del mundo no son árabes."
+            },
+            {
+                pregunta: "🔟 ¿Es el Islam una religión universal?",
+                respuesta: "Sí, el Islam es una religión universal, válida para cada tiempo y lugar. Sus enseñanzas se ajustan a la naturaleza humana innata (Fitrah) en cualquier lugar."
+            },
+            {
+                pregunta: "1️⃣1️⃣ ¿Quién es el profeta del Islam?",
+                respuesta: "Es Muhammad, hijo de Abdullah, de la tribu de Quraish. Nació en La Meca en el año 570 d.C., creció huérfano y era conocido como 'As-Sadiq Al-Amin' (el Veraz, el Confiable). Allah le otorgó la revelación a los 40 años."
+            },
+            {
+                pregunta: "1️⃣2️⃣ ¿Qué distingue el mensaje de Muhammad del de otros profetas?",
+                respuesta: "El mensaje de Muhammad ﷺ es el mensaje final, completo y abarcador. Él es el único profeta enviado a toda la humanidad, no solo a su pueblo. Es el sello de los profetas."
+            },
+            {
+                pregunta: "1️⃣3️⃣ ¿Por qué seguimos al profeta Muhammad?",
+                respuesta: "Seguimos al profeta Muhammad ﷺ porque Allah nos ordenó obedecerle y seguirle. Él es el mejor ejemplo en todo. Dijo Allah: \". En el Mensajero de Dios hay un bello ejemplo para quienes tienen esperanza en Dios\" [Corán 33:21]."
+            },
+            {
+                pregunta: "1️⃣4️⃣ ¿Qué es el Corán? ¿Qué lo distingue de otros libros?",
+                respuesta: "El Corán es la palabra de Allah, revelada al profeta Muhammad ﷺ a través del ángel Gabriel. Es el milagro eterno, preservado de toda alteración. • Es la palabra de Allah • Está preservado • Es milagroso en su lengua y estilo"
+            },
+            {
+                pregunta: "1️⃣5️⃣ ¿Cómo nos ha llegado el Corán?",
+                respuesta: "El Corán nos ha llegado por transmisión masiva y continua (Tawatur): los Compañeros lo memorizaron y escribieron, y las generaciones lo transmitieron hasta nosotros sin cambio ni alteración."
+            },
+            {
+                pregunta: "1️⃣6️⃣ ¿A qué invita el Corán a las personas?",
+                respuesta: "El Corán invita a: • Adorar solo a Allah • Creer en Allah, Sus ángeles, Sus libros, Sus mensajeros • Las virtudes éticas • Reflexionar sobre el universo • Prometer el Paraíso y advertir del Infierno"
+            },
+            {
+                pregunta: "1️⃣7️⃣ ¿Cuál es la lengua del Corán? ¿Se puede leer en español?",
+                respuesta: "El Corán fue revelado en lengua árabe. Cualquier persona puede leer la traducción de los significados del Corán en su idioma. 📥 Para descargar el Sagrado Corán en español (PDF): <br>🔗 <a href='https://drive.google.com/file/d/1FV4hpDnJRq1SzeH42UbCcF2GkjpOVu6f/view?usp=drivesdk' target='_blank'>Haz clic aquí para descargar</a>"
+            },
+            {
+                pregunta: "1️⃣8️⃣ ¿Puede cualquier persona leer el Corán?",
+                respuesta: "Sí, cualquier persona puede leer el Corán. Hay copias traducidas a la mayoría de los idiomas. 📥 Para descargar el Sagrado Corán en español (PDF): <br>🔗 <a href='https://drive.google.com/file/d/1FV4hpDnJRq1SzeH42UbCcF2GkjpOVu6f/view?usp=drivesdk' target='_blank'>Haz clic aquí para descargar</a>"
+            },
+            {
+                pregunta: "1️⃣9️⃣ ¿Es el Corán un libro de adoración o un manual de vida?",
+                respuesta: "El Corán es ambas cosas: es un libro de adoración y un manual de vida integral que organiza la relación del ser humano con su Señor, con las personas y con el mundo."
+            },
+            {
+                pregunta: "2️⃣0️⃣ ¿Qué le ofrece el Corán al ser humano?",
+                respuesta: "El Corán ofrece: • Respuestas a preguntas existenciales • Tranquilidad y paz interior • Un camino para la felicidad • Cura para los corazones"
+            },
+            {
+                pregunta: "2️⃣1️⃣ ¿Cómo adora el musulmán a su Señor?",
+                respuesta: "• Cumpliendo Sus mandatos • Realizando las obligaciones: oración, azaque, ayuno, peregrinación • Acercándose con acciones voluntarias • La adoración abarca toda acción buena con la que se busca el rostro de Allah"
+            },
+            {
+                pregunta: "2️⃣2️⃣ ¿Cuál es la adoración más importante en el Islam?",
+                respuesta: "La oración (Salat) después del monoteísmo. Es el segundo pilar del Islam y lo primero de lo que se le pedirá cuentas al siervo. Dijo el Profeta ﷺ: 'El pacto que hay entre nosotros y ellos es la oración, quien la abandona ha caído en la incredulidad'."
+            },
+            {
+                pregunta: "2️⃣3️⃣ ¿Por qué es importante la oración?",
+                respuesta: "• Es el pilar de la religión • Conexión directa con Allah cinco veces al día • Prohíbe la inmoralidad • Lava los pecados • Educa el alma • Conforta el corazón"
+            },
+            {
+                pregunta: "2️⃣4️⃣ ¿Cuántas veces al día reza el musulmán?",
+                respuesta: "Cinco oraciones obligatorias: 🕋 Fayr (Alba): 2 rak'ah 🕋 Dhuhr (Mediodía): 4 rak'ah 🕋 'Asr (Tarde): 4 rak'ah 🕋 Magreb (Ocaso): 3 rak'ah 🕋 'Isha (Noche): 4 rak'ah <br><br>🕌 Puedes consultar los horarios de oración en tu país (sitio en inglés pero fácil de usar): <br>🔗 <a href='https://timesprayer.com/en/prayertimes/' target='_blank'>TimesPrayer - Horarios de Oración</a>"
+            },
+            {
+                pregunta: "2️⃣5️⃣ ¿Qué sucede en la oración, en resumen?",
+                respuesta: "El musulmán realiza la ablución (Wudu'), se dirige a la Qibla, dice 'Allahu Akbar', recita Al-Fatiha, se inclina (Ruku'), se postra (Suyud), luego el testimonio (Tashahhud) y termina con el saludo (Taslim). <br><br>📹 Videos para aprender la oración: <br>🔗 <a href='https://youtu.be/oNlU_-Eopik?si=S6owFBgo3d_VBS7M' target='_blank'>Video educativo 1</a><br>🔗 <a href='https://youtu.be/zG8WKvnkRa8?si=n2-EUVMf1j8NJ5_b' target='_blank'>Video educativo 2</a>"
+            },
+            {
+                pregunta: "2️⃣6️⃣ ¿Qué es el ayuno en el Islam?",
+                respuesta: "El ayuno (Sawm) es la abstinencia de comida, bebida y relaciones maritales desde el alba hasta el ocaso, con intención sincera por Allah. Es el cuarto pilar del Islam."
+            },
+            {
+                pregunta: "2️⃣7️⃣ ¿Por qué ayunan los musulmanes?",
+                respuesta: "En obediencia al mandato de Allah: \"¡Oh, creyentes! Se les prescribe el ayuno al igual que les fue prescrito a quienes los precedieron, para que alcancen la piedad\" [Corán 2:183]. El ayuno educa en la piedad, enseña paciencia y purifica el alma."
+            },
+            {
+                pregunta: "2️⃣8️⃣ ¿Qué es el mes de Ramadán?",
+                respuesta: "Es el noveno mes del calendario islámico, en el que fue revelado el Corán. Contiene la Noche del Decreto (Laylat Al-Qadr), mejor que mil meses."
+            },
+            {
+                pregunta: "2️⃣9️⃣ ¿Cuál es el propósito espiritual del ayuno?",
+                respuesta: "Alcanzar la piedad (Taqwa): que el siervo tema a Allah, se entrene en la vigilancia de Él, se purifique y aumente su fe."
+            },
+            {
+                pregunta: "3️⃣0️⃣ ¿Quiénes están exentos de ayunar?",
+                respuesta: "• El enfermo • El viajero • La embarazada y la que amamanta • El anciano • La menstruante y la puérpera"
+            },
+            {
+                pregunta: "3️⃣1️⃣ ¿Qué es el Azaque (Zakat)?",
+                respuesta: "Es el tercer pilar del Islam. Es una adoración económica obligatoria para quien posee la cantidad mínima (Nisab): 2.5% de los ahorros anuales. Purifica la riqueza y fortalece la cohesión social."
+            },
+            {
+                pregunta: "3️⃣2️⃣ ¿Por qué el Islam hace obligatorio el Azaque?",
+                respuesta: "Porque la riqueza es de Allah. El Azaque purifica el alma de la avaricia, equilibra la sociedad y fortalece los lazos humanos. Dijo el Profeta ﷺ: 'La caridad no disminuye la riqueza'."
+            },
+            {
+                pregunta: "3️⃣3️⃣ ¿Cómo se preocupa el Islam por los pobres?",
+                respuesta: "• Azaque obligatorio • Limosnas voluntarias • Waqf • Patrocinio del huérfano • Prohibir la usura (Riba)"
+            },
+            {
+                pregunta: "3️⃣4️⃣ ¿Qué es la peregrinación (Hach)?",
+                respuesta: "Es el quinto pilar del Islam. Consiste en visitar la Kaaba en La Meca para realizar rituales específicos: Ihram, Tawaf, Sa'i, estancia en Arafat. Es obligatoria una vez en la vida para quien tenga capacidad."
+            },
+            {
+                pregunta: "3️⃣5️⃣ ¿Por qué peregrinan los musulmanes?",
+                respuesta: "Respondiendo al mandato de Allah: \"Es obligatorio para las personas peregrinar a este templo si se encuentran en condiciones [físicas y económicas] de hacerlo.\" [Corán 3:97]. Renuevan su fe y sienten la unidad e igualdad."
+            },
+            {
+                pregunta: "3️⃣6️⃣ ¿Cuál es la diferencia entre el Azaque (Zakat) y la limosna (Sadaqa)?",
+                respuesta: "El Azaque: obligatoria, con cantidad específica. La limosna: voluntaria, sin cantidad fija. Todo Azaque es limosna, pero no toda limosna es Azaque."
+            },
+            {
+                pregunta: "3️⃣7️⃣ ¿Qué dice el Islam sobre la ética?",
+                respuesta: "El Islam ha hecho de la ética la base de la religión. Dijo el Profeta ﷺ: 'He sido enviado para perfeccionar las nobles virtudes'. El buen carácter será lo más pesado en la balanza."
+            },
+            {
+                pregunta: "3️⃣8️⃣ ¿Es la ética una parte fundamental de la religión?",
+                respuesta: "Sí, la ética es inseparable. Dijo el Profeta ﷺ: 'Los creyentes más perfectos en la fe son los de mejor carácter'. La relación con la gente es mediante la ética."
+            },
+            {
+                pregunta: "3️⃣9️⃣ ¿Qué dice el Islam sobre la veracidad?",
+                respuesta: "La veracidad es el camino al Paraíso. Dijo el Profeta ﷺ: 'Sed veraces, porque la veracidad guía a la piedad, y la piedad guía al Paraíso'."
+            },
+            {
+                pregunta: "4️⃣0️⃣ ¿Qué dice el Islam sobre la justicia?",
+                respuesta: "Allah ordena la justicia: \"¡Oh, creyentes! Sean responsablemente equitativos\" [Corán 4:135]. La justicia incluye el trato incluso con los enemigos."
+            },
+            {
+                pregunta: "4️⃣1️⃣ ¿Qué dice el Islam sobre la misericordia?",
+                respuesta: "La misericordia es central. Dijo el Profeta ﷺ: 'Los misericordiosos obtienen la misericordia del Misericordioso. Tengan misericordia de quienes están en la tierra, para que tenga misericordia de ustedes Quien está en el cielo'."
+            },
+            {
+                pregunta: "4️⃣2️⃣ ¿Cómo ve el Islam el error humano?",
+                respuesta: "El ser humano es propenso al error, pero los mejores son los que se arrepienten. La puerta del arrepentimiento (Tawba) está siempre abierta."
+            },
+            {
+                pregunta: "4️⃣3️⃣ ¿Está siempre abierta la puerta del arrepentimiento?",
+                respuesta: "Sí, hasta antes de la agonía de la muerte. Dijo el Profeta ﷺ: 'Allah acepta el arrepentimiento de Su siervo mientras no esté en el momento de la agonía de la muerte (antes de que el alma llegue a la garganta)'."
+            },
+            {
+                pregunta: "4️⃣4️⃣ ¿Exige el Islam la perfección?",
+                respuesta: "No, el Islam no exige la perfección, porque la perfección es solo para Allah. Pide esfuerzo y mejora continua. Dijo el Profeta ﷺ: 'Sed correctos y precisos (en vuestras acciones) y acercaos a la perfección' (consejo para ser moderados y constantes)."
+            },
+            {
+                pregunta: "4️⃣5️⃣ ¿Cómo desarrolla el Islam la conciencia?",
+                respuesta: "• Fortaleciendo la vigilancia de Allah • Hablando del autoexamen • Enseñando que Allah lo ve todo • Ordenando el bien y prohibiendo el mal"
+            },
+            {
+                pregunta: "4️⃣6️⃣ ¿Cómo ve el Islam la convivencia con los demás?",
+                respuesta: "Llama a la convivencia pacífica. Allah dice: \"Dios no les prohíbe hacer el bien y tratar con justicia a quienes no los han combatido por causa de la religión ni los han expulsado de sus hogares, porque Dios ama a los que actúan con justicia\" [Corán 60:8]."
+            },
+            {
+                pregunta: "4️⃣7️⃣ ¿Cómo trata el Islam el error y a la persona que lo comete?",
+                respuesta: "Con misericordia y justicia: aconsejando con amabilidad, orientando, teniendo paciencia, y manteniendo abierta la puerta del arrepentimiento."
+            },
+            {
+                pregunta: "4️⃣8️⃣ ¿Cuál es el estatus de la familia en el Islam?",
+                respuesta: "La familia es el núcleo de la sociedad. El Islam incentiva el matrimonio, determina los derechos de los cónyuges y cuida los lazos familiares."
+            },
+            {
+                pregunta: "4️⃣9️⃣ ¿Cómo ve el Islam a los padres?",
+                respuesta: "La piedad filial es excelsa. Allah dice: \"Sean agradecidos conmigo y con sus padres\" [Corán 31:14]. Prohibió decirles '¡Uf!'"
+            },
+            {
+                pregunta: "5️⃣0️⃣ ¿Cuál es el estatus de la madre?",
+                respuesta: "La madre tiene un estatus inmenso. El Profeta ﷺ dijo: 'Tu madre, luego tu madre, luego tu madre, luego tu padre'. Y también dijo: 'El Paraíso yace bajo los pies de las madres'."
+            },
+            {
+                pregunta: "5️⃣1️⃣ ¿Cómo trata el Islam a los niños?",
+                respuesta: "Con amor y respeto. El Profeta ﷺ besaba a los niños y dijo: 'No es de los nuestros quien no tiene misericordia de nuestros pequeños ni respeta a nuestros mayores'."
+            },
+            {
+                pregunta: "5️⃣2️⃣ ¿Cuál es el estatus de la mujer en el Islam?",
+                respuesta: "La mujer tiene un estatus inmenso: madre, hermana, esposa, hija. Tiene derechos: aprender, trabajar, poseer bienes, heredar, elegir esposo."
+            },
+            {
+                pregunta: "5️⃣3️⃣ ¿Por qué algunas musulmanas usan el Hiyab?",
+                respuesta: "En obediencia a Allah. Es un signo de castidad, pureza y protección. Preserva su dignidad. Es una elección y expresión de identidad islámica."
+            },
+            {
+                pregunta: "5️⃣4️⃣ ¿El Islam fomenta la educación?",
+                respuesta: "Sí, la primera aleya fue '¡Lee!'. Dijo el Profeta ﷺ: 'La búsqueda del conocimiento es una obligación para todo musulmán' y 'Los eruditos son los herederos de los profetas'."
+            },
+            {
+                pregunta: "5️⃣5️⃣ ¿Cuál es la relación del Islam con la ciencia?",
+                respuesta: "Es de integración y armonía. El Corán exhorta a reflexionar: \"En la creación de los cielos y de la Tierra, y en la sucesión de la noche y el día, hay signos para los dotados de intelecto\" [Corán 3:190]."
+            },
+            {
+                pregunta: "5️⃣6️⃣ ¿Qué sucede después de la muerte en el Islam?",
+                respuesta: "La persona entra en el Barzakh hasta el Día del Juicio. Luego será resucitada, se pesarán las acciones, y finalmente el Paraíso o el Infierno."
+            },
+            {
+                pregunta: "5️⃣7️⃣ ¿Cómo es el Paraíso en el Islam?",
+                respuesta: "Es la morada de la dicha eterna, con lo que ningún ojo ha visto. Hay ríos de agua, leche y miel. La mayor recompensa es ver a Allah."
+            },
+            {
+                pregunta: "5️⃣8️⃣ ¿Cómo es el Infierno en el Islam?",
+                respuesta: "Es la morada del castigo para los incrédulos. Contiene castigo severo. Allah advierte con él para que los siervos se vuelvan a Él."
+            },
+            {
+                pregunta: "5️⃣9️⃣ ¿Cómo puede una persona empezar a conocer el Islam?",
+                respuesta: "Puedes: leer el Corán, leer la biografía del Profeta, ver videos confiables, visitar una mezquita. <br><br>📱 Para contacto y consultas: <br>🔗 <a href='https://wa.me/967780098719?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Islam' target='_blank'>Visita WhatsApp</a>"
+            },
+            {
+                pregunta: "6️⃣0️⃣ ¿Cómo entra una persona al Islam?",
+                respuesta: "Pronunciando: 'Ash-hadu an la ilaha illa Allah, wa ash-hadu anna Muhammadan Rasulul-lah' (Atestiguo que no hay más dios que Allah y que Muhammad es Su Mensajero). <br><br>📱 Para contacto y consultas: <br>🔗 <a href='https://wa.me/967780098719?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Islam' target='_blank'>Visita WhatsApp</a>"
+            }
+        ];
+
+        const faqGrid = document.getElementById('faqGrid');
+        preguntasFrecuentes.forEach(item => {
+            const faqItem = document.createElement('div');
+            faqItem.className = 'faq-item';
+            faqItem.innerHTML = `
+                <div class="faq-question">
+                    <span>${item.pregunta}</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">${item.respuesta.replace(/\n/g, '<br>')}</div>
+            `;
+            faqGrid.appendChild(faqItem);
+        });
+
+        // نظام الإغلاق التلقائي الحصري
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const currentItem = this.parentElement;
+                const isActive = currentItem.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+                if (!isActive) currentItem.classList.add('active');
+            });
+        });
+
+        // ========== روابط فيسبوك ==========
+        const facebookLinks = [
+            { titulo: "Página Oficial - قافلة نور الإسلام", descripcion: "Nuestra página oficial de da'wah", url: "https://www.facebook.com/profile.php?id=61561388357656&mibextid=ZbWKwL" },
+            { titulo: "Grupo de Discusión Islámica", descripcion: "Grupo de diálogo sobre el Islam", url: "https://www.facebook.com/groups/522105496843218/" },
+            { titulo: "Huda TV en Español", descripcion: "Canal islámico en español", url: "https://www.facebook.com/share/1DoczTNRfr/" }
+        ];
+        const fbContainer = document.getElementById('facebook-links');
+        facebookLinks.forEach(link => {
+            fbContainer.innerHTML += `
+                <a href="${link.url}" target="_blank" class="media-card">
+                    <div class="media-icon facebook"><i class="fab fa-facebook-f"></i></div>
+                    <div class="media-info"><h3>${link.titulo}</h3><p>${link.descripcion}</p></div>
+                </a>
+            `;
+        });
+
+        // ========== روابط يوتيوب ==========
+        const youtubeLinks = [
+            { titulo: "Mi historia con el Islam - Emmanuel Lares", descripcion: "Historia de conversión", url: "https://youtu.be/qDzEwUqCh2U" },
+            { titulo: "Historia de converso (2)", descripcion: "Historia impactante", url: "https://youtu.be/qLJGzsoPC2E" },
+            { titulo: "🎬 PLAYLIST: Historias de Conversos", descripcion: "Lista completa de reproducción", url: "https://youtube.com/playlist?list=PLOaEKDyfvRiLyPQzDXa9YIKIJyoWRQMls" },
+            { titulo: "IslamInSpanishTV - Canal Oficial", descripcion: "Canal islámico en español", url: "https://youtube.com/@islaminspanishtv" }
+        ];
+        const ytContainer = document.getElementById('youtube-links');
+        youtubeLinks.forEach(link => {
+            ytContainer.innerHTML += `
+                <a href="${link.url}" target="_blank" class="media-card">
+                    <div class="media-icon youtube"><i class="fab fa-youtube"></i></div>
+                    <div class="media-info"><h3>${link.titulo}</h3><p>${link.descripcion}</p></div>
+                </a>
+            `;
+        });
+
+        // ========== روابط المساجد ==========
+        const mosqueLinks = [
+            { titulo: "المسجد الحرام - Mezquita Sagrada (Meca)", descripcion: "Transmisión en vivo 24/7 desde La Meca", url: "https://www.youtube.com/live/Cm1v4bteXbI" },
+            { titulo: "المسجد النبوي - Mezquita del Profeta (Medina)", descripcion: "Transmisión en vivo 24/7 desde Medina", url: "https://www.youtube.com/live/9A1S0xAPVIs" },
+            { titulo: "المسجد الأقصى - Mezquita Al-Aqsa (Jerusalén)", descripcion: "Canal oficial de Al-Aqsa", url: "https://youtube.com/@livebroadcastal-aqsa3717" }
+        ];
+        const mosqueContainer = document.getElementById('mosque-links');
+        mosqueLinks.forEach(link => {
+            mosqueContainer.innerHTML += `
+                <a href="${link.url}" target="_blank" class="media-card">
+                    <div class="media-icon mosque"><i class="fas fa-mosque"></i></div>
+                    <div class="media-info"><h3>${link.titulo}</h3><p>${link.descripcion}</p></div>
+                </a>
+            `;
+        });
+
+        // ========== روابط الكتب ==========
+        const booksData = [
+            { titulo: "El Sagrado Corán", descripcion: "El Sagrado Corán: la palabra de Alá", url: "https://drive.google.com/file/d/1FV4hpDnJRq1SzeH42UbCcF2GkjpOVu6f/view?usp=drivesdk" },
+            { titulo: "Mi gran amor por Cristo me llevó al Islam", descripcion: "Cómo el amor por Jesús llevó a un cristiano al Islam", url: "https://drive.google.com/file/d/1Fc0O-Q2tEVUUB5N0dQiP47LghJ5NhLra/view" },
+            { titulo: "Este es el Islam", descripcion: "Introducción clara y completa al Islam", url: "https://drive.google.com/file/d/1Fb2w8avHNLFPfZZeGWquZXwgy3YRM3QX/view" },
+            { titulo: "60 pruebas de la veneración a María", descripcion: "60 pruebas del honor a María en el Islam", url: "https://drive.google.com/file/d/1FmojX5b160ddIoYIjdK3dvpJVS7LasHC/view" },
+            { titulo: "Guía ilustrada para entender el Islam", descripcion: "Guía visual sencilla para comprender el Islam", url: "https://drive.google.com/file/d/1FkcmMNrjaBDcB94JkoyXkmtnN3f3hNau/view" },
+            { titulo: "¿Cómo convertirse al Islam?", descripcion: "Pasos prácticos para abrazar el Islam", url: "https://drive.google.com/file/d/1Fh7sQ-lzOngLkKBov_UGHzO5rXJAf3DB/view" }
+        ];
+        const booksGrid = document.getElementById('booksGrid');
+        booksData.forEach(book => {
+            booksGrid.innerHTML += `
+                <a href="${book.url}" target="_blank" class="book-card">
+                    <i class="fas fa-book-quran"></i>
+                    <h3>${book.titulo}</h3>
+                    <p>${book.descripcion}</p>
+                    <span class="download-btn"><i class="fas fa-download"></i> Descargar PDF</span>
+                </a>
+            `;
+        });
+
+        // ========== روابط التواصل ==========
+        const fbContactUrl = "https://www.facebook.com/share/183M54DUNP/";
+        const waContactUrl = "https://wa.me/967780098719?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Islam";
+
+        document.getElementById('fb-contact-link').href = fbContactUrl;
+        document.getElementById('wa-contact-link').href = waContactUrl;
+    </script>
+</body>
+</html>
